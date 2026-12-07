@@ -120,9 +120,9 @@ function fcShow(){var f=FS;if(f.i>=f.cards.length){app.innerHTML='<h1>Set comple
 /* digital edition */
 var PARTS=window.BOOKPARTS||null;
 function book(){
- fetch('ebook/index.json').then(function(r){return r.json()}).then(function(list){
-  app.innerHTML='<h1>Digital edition</h1><p>Open any section. Page numbers inside each file match the print book.</p><div id="bl"></div><div id="bv"></div>';
-  $('#bl').innerHTML=list.map(function(p,i){return '<div class="card" style="padding:10px 14px"><div class="row" style="justify-content:space-between"><span><b>'+esc(p.title)+'</b> <span class="meta">'+esc(p.pages)+'</span></span><span><a class="btn alt" href="ebook/'+p.file+'" target="_blank" rel="noopener">Open</a> <a class="btn alt" href="ebook/'+p.file+'" download>Save</a></span></div></div>'}).join('');
+ fetch('ebook/index.json').then(function(r){return r.json()}).then(function(d){
+  var list=d.sections;
+  app.innerHTML='<h1>Digital edition</h1><p class="meta">The book as a PDF with chapter bookmarks. Open a section to read it here, or download it.</p><div class="card"><b>Whole book</b> ('+esc(d.size)+')<div class="nav" style="margin-top:8px"><a class="btn" href="ebook/'+esc(d.full)+'" target="_blank" rel="noopener">Open</a> <a class="btn alt" href="ebook/'+esc(d.full)+'" download>Download</a></div></div><h2>By section</h2><table><tr><th>Section</th><th>Pages</th><th></th></tr>'+list.map(function(p){return '<tr><td>'+esc(p.title)+'</td><td>'+esc(p.pages)+'</td><td style="white-space:nowrap"><a href="ebook/'+esc(p.file)+'" target="_blank" rel="noopener">Open</a> &middot; <a href="ebook/'+esc(p.file)+'" download>Download</a></td></tr>'}).join('')+'</table>';
  }).catch(function(){app.innerHTML='<h1>Digital edition</h1><div class="card warn">The digital edition files were not found next to this page. Make sure the ebook folder was uploaded with the site.</div>'});}
 /* progress */
 function prog(){var s=stats();var rows=CH.map(function(c){var qs=B.filter(function(q){return q.ch===c.n});var n=0,k=0;qs.forEach(function(q){var a=S.ans[q.id];if(a){n++;if(a.c)k++}});

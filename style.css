@@ -27,3 +27,4 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.flag.on{background:var(--amb);color:#fff}
 iframe{width:100%;height:78vh;border:2px solid var(--line);border-radius:10px}
 @media (max-width:600px){.stem{font-size:17px}.fface{font-size:19px}}
+
