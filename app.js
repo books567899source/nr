@@ -23,7 +23,7 @@ function view(v){
   if(!S.ok||v==='gate')return gate();
   nav.hidden=false;[].forEach.call(nav.children,function(b){b.className=(b.dataset.v===v)?'on':''});
   clearTimer();window.scrollTo(0,0);
-  ({home:home,qb:qbSetup,fc:fcSetup,book:book,prog:prog})[v]();
+  ({home:home,qb:qbSetup,fc:fcSetup,prog:prog})[v]();
 }
 nav.addEventListener('click',function(e){if(e.target.dataset.v)view(e.target.dataset.v)});
 /* gate */
@@ -34,10 +34,10 @@ $('#go').onclick=go;$('#code').onkeydown=function(e){if(e.key==='Enter')go()};}
 /* home */
 function stats(){var n=0,c=0;B.forEach(function(q){var a=S.ans[q.id];if(a){n++;if(a.c)c++}});return {n:n,c:c}}
 function home(){var s=stats();var fl=Object.keys(S.flag).length;
-app.innerHTML='<h1>Welcome</h1><p>Practice what the book teaches: '+B.length+' board-style questions, '+C.length+' flashcards and the digital edition.</p>'+
+app.innerHTML='<h1>Welcome</h1><p>Practice what the book teaches: '+B.length+' board-style questions and '+C.length+' flashcards.</p>'+
 '<div class="grid"><div class="card"><h3>Question bank</h3><p>'+B.length+' questions in one pool ('+B.filter(function(q){return q.src==='print'}).length+' also printed in the book, '+B.filter(function(q){return q.src==='online'}).length+' online only). Timed or untimed.</p><button class="btn" data-go="qb">Start practicing</button></div>'+
 '<div class="card"><h3>Flashcards</h3><p>'+C.length+' cards across all 26 chapters, with a simple repeat schedule.</p><button class="btn" data-go="fc">Study cards</button></div>'+
-'<div class="card"><h3>Digital edition</h3><p>The full book, by section, to read on any screen.</p><button class="btn" data-go="book">Open the book</button></div></div>'+
+'</div>'+
 '<div class="card warn"><b>Your progress:</b> '+s.n+' of '+B.length+' questions answered, '+(s.n?Math.round(100*s.c/s.n):0)+'% correct, '+fl+' flagged. Progress is saved in this browser only.</div>';
 app.onclick=function(e){if(e.target.dataset.go)view(e.target.dataset.go)}}
 /* question bank */
@@ -117,13 +117,6 @@ function fcShow(){var f=FS;if(f.i>=f.cards.length){app.innerHTML='<h1>Set comple
  if($('#g'))$('#g').onclick=function(){var s=S.card[c.id]||{box:0};s.box=Math.min(4,s.box+1);s.due=Date.now()+BOX[s.box]*864e5;S.card[c.id]=s;save();f.ok++;f.i++;f.flip=false;fcShow()};
  if($('#a'))$('#a').onclick=function(){S.card[c.id]={box:0,due:Date.now()+6e5};save();f.again++;f.cards.push(c);f.i++;f.flip=false;fcShow()};
  $('#sk').onclick=function(){f.i++;f.flip=false;fcShow()}}
-/* digital edition */
-var PARTS=window.BOOKPARTS||null;
-function book(){
- fetch('ebook/index.json').then(function(r){return r.json()}).then(function(d){
-  var list=d.sections;
-  app.innerHTML='<h1>Digital edition</h1><p class="meta">The book as a PDF with chapter bookmarks. Open a section to read it here, or download it.</p><div class="card"><b>Whole book</b> ('+esc(d.size)+')<div class="nav" style="margin-top:8px"><a class="btn" href="ebook/'+esc(d.full)+'" target="_blank" rel="noopener">Open</a> <a class="btn alt" href="ebook/'+esc(d.full)+'" download>Download</a></div></div><h2>By section</h2><table><tr><th>Section</th><th>Pages</th><th></th></tr>'+list.map(function(p){return '<tr><td>'+esc(p.title)+'</td><td>'+esc(p.pages)+'</td><td style="white-space:nowrap"><a href="ebook/'+esc(p.file)+'" target="_blank" rel="noopener">Open</a> &middot; <a href="ebook/'+esc(p.file)+'" download>Download</a></td></tr>'}).join('')+'</table>';
- }).catch(function(){app.innerHTML='<h1>Digital edition</h1><div class="card warn">The digital edition files were not found next to this page. Make sure the ebook folder was uploaded with the site.</div>'});}
 /* progress */
 function prog(){var s=stats();var rows=CH.map(function(c){var qs=B.filter(function(q){return q.ch===c.n});var n=0,k=0;qs.forEach(function(q){var a=S.ans[q.id];if(a){n++;if(a.c)k++}});
  return '<tr><td>'+c.n+'. '+esc(c.t.split(':')[0])+'</td><td>'+n+' / '+qs.length+'</td><td>'+(n?Math.round(100*k/n)+'%':'-')+'</td></tr>'}).join('');
